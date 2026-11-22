@@ -1,0 +1,40 @@
+C51 COMPILER V9.60.7.0   MAIN                                                              10/28/2026 19:25:05 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\Keil5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main.l
+                    -st) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <STC89C5xRC.H>
+   2          #include "LCD1602.h"
+   3          
+   4          void main()
+   5          {
+   6   1          LCD_Init();
+   7   1          LCD_ShowChar(1,1,'A');
+   8   1          LCD_ShowString(1,3,"Hello World");
+   9   1          LCD_ShowNum(2,2,114,3);
+  10   1          LCD_ShowNum(2,5,514,3);
+  11   1          LCD_ShowSignedNum(2,9,-20,2);
+  12   1          while(1)
+  13   1          {
+  14   2              
+  15   2          }
+  16   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     68    ----
+   CONSTANT SIZE    =     12    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
