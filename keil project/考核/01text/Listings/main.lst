@@ -1,0 +1,115 @@
+C51 COMPILER V9.60.7.0   MAIN                                                              10/31/2026 20:19:56 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\Keil5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main.l
+                    -st) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <STC89C5xRC.H>
+   2          #include "Delay.h"
+   3          #include "Nixie.h"
+   4          #include "MatrixKey.h"
+   5          
+   6          unsigned char KeyNum;
+   7          unsigned int corret1=1;
+   8          unsigned int corret2=0;
+   9          unsigned char a=1;
+  10          unsigned int Number1=10;
+  11          unsigned int Number2=10;
+  12          unsigned int Number3=10;
+  13          unsigned int Number4=10;
+  14          
+  15          
+  16          void main()
+  17          {
+  18   1          
+  19   1          while(1)
+  20   1          {
+  21   2              Nixie(5,Number1);
+  22   2              Nixie(6,Number2);
+  23   2              Nixie(7,Number3);
+  24   2              Nixie(8,Number4);
+  25   2              KeyNum = MatrixKey();
+  26   2              if(KeyNum)
+  27   2              {
+  28   3                  if(KeyNum <= 10 || KeyNum==20)
+  29   3                  {
+  30   4                     if(KeyNum==20)
+  31   4                     {
+  32   5                          KeyNum=0;
+  33   5                     }
+  34   4                      if(a==1)
+  35   4                     {
+  36   5                         Number1=KeyNum;
+  37   5                         a=2;
+  38   5                     }
+  39   4                     else if(a==2)
+  40   4                     {
+  41   5                         Number2=KeyNum;
+  42   5                         a=3;
+  43   5                     }
+  44   4                     else if(a==3)
+  45   4                     {
+  46   5                         Number3=KeyNum;
+  47   5                         a=4;
+  48   5                     }
+  49   4                     else if(a==4)
+  50   4                     {
+  51   5                         Number4=KeyNum;
+  52   5                         a=5;
+  53   5                     }
+  54   4                      else{}
+C51 COMPILER V9.60.7.0   MAIN                                                              10/31/2026 20:19:56 PAGE 2   
+
+  55   4                  }
+  56   3                  if(KeyNum == 11)
+  57   3                  {
+  58   4                      if(Number1==2 && Number2==5 && Number3==8 && Number4==0)
+  59   4                      {
+  60   5                          corret1=0;
+  61   5                          corret2=1;
+  62   5                          Number1=12;
+  63   5                          Number2=13;
+  64   5                          Number3=14;
+  65   5                          Number4=14;                    
+  66   5                      }
+  67   4                      else
+  68   4                      {
+  69   5                          Number1=11;
+  70   5                          Number2=11;
+  71   5                          Number3=11;
+  72   5                          Number4=11;                    
+  73   5                      }
+  74   4                  }
+  75   3                      
+  76   3                  if(KeyNum == 12)
+  77   3                  {
+  78   4                      Number1=10;
+  79   4                      Number2=10;
+  80   4                      Number3=10;
+  81   4                      Number4=10;
+  82   4                      a=1;
+  83   4                  }                
+  84   3                  
+  85   3              }            
+  86   2              P20=corret1;
+  87   2              P21=corret2;
+  88   2          }
+  89   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    271    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     14    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

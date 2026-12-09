@@ -1,0 +1,60 @@
+C51 COMPILER V9.60.7.0   MAIN                                                              12/09/2026 20:16:18 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\Keil5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main.l
+                    -st) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <STC89C5xRC.H>
+   2          #include "Delay.h"
+   3          #include "MatrixLED.h"
+   4          
+   5          unsigned char code Animation[]=
+   6          {
+   7              0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+   8              0x00,0x3C,0x62,0x91,0x09,0x0D,0x02,0x00, 
+   9              0x00,0x3C,0x42,0x42,0x42,0x3C,0x00,0x38,
+  10              0x04,0x18,0x20,0x18,0x04,0x38,0x00,0x3C,
+  11              0x42,0x42,0x42,0x3C,0x00,0x00,0x00,0x00,
+  12              0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+  13          };//code作用为将数组放到Flash，增大容量且无法更改
+  14          
+  15          void main()
+  16          {
+  17   1          unsigned char i,Offset=0,Count=0;
+  18   1          MatrixLED_Init();   
+  19   1          while(1)
+  20   1          {        
+  21   2              for(i=0;i<8;i++)
+  22   2              {
+  23   3                  MatrixLED_ShowColumn(i,Animation[i+Offset]);
+  24   3              }
+  25   2              Count++;
+  26   2              if(Count>10)
+  27   2              {
+  28   3                  Count=0;
+  29   3                  Offset++;
+  30   3                  if(Offset>40)
+  31   3                  {
+  32   4                      Offset=0;
+  33   4                  }
+  34   3              }
+  35   2          }
+  36   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     62    ----
+   CONSTANT SIZE    =     48    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       3
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
